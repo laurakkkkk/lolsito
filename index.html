@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Préstamos en Línea - AV Villas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background-color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo img {
+            height: 32px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            padding: 12px 20px;
+            background-color: white;
+            font-size: 13px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .breadcrumb span {
+            color: #999;
+        }
+
+        .breadcrumb a {
+            color: #666;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background-color: #f0f0f0;
+            padding: 32px 20px;
+            text-align: left;
+        }
+
+        .hero-image-container {
+            position: relative;
+            max-width: 400px;
+            margin: 0 auto 24px;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: auto;
+            border-radius: 50% 50% 50% 0;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .hero-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .hero-title {
+            font-size: 32px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 15px;
+            color: #666;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .hero-highlight {
+            background: linear-gradient(135deg, #E31E24 0%, #C41E1E 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(227, 30, 36, 0.2);
+        }
+
+        .hero-highlight-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: 0.3px;
+        }
+
+        .hero-benefits {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .benefit-item::before {
+            content: '✓';
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0 24px;
+            height: 48px;
+            background-color: white;
+            color: #1a5da8;
+            border: 2px solid #1a5da8;
+            border-radius: 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .cta-button:hover {
+            background-color: #1a5da8;
+            color: white;
+        }
+
+        .cta-button::after {
+            content: '↗';
+            font-size: 18px;
+        }
+
+        /* Promo Section */
+        .promo-section {
+            background-color: white;
+            padding: 24px 20px;
+            margin: 16px 0;
+        }
+
+        .promo-card {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: #f8f8f8;
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .promo-image {
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .promo-content h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 8px;
+        }
+
+        .promo-content p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .promo-link {
+            color: #1a5da8;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .promo-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Calculator Section */
+        .calculator-section {
+            background-color: white;
+            padding: 24px 20px 100px;
+            margin: 16px 0;
+        }
+
+        .calculator-card {
+            max-width: 400px;
+            margin: 0 auto;
+            background-color: #f8f8f8;
+            border-radius: 16px;
+            padding: 32px 24px;
+        }
+
+        .calculator-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .calculator-header h3 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 8px;
+        }
+
+        .calculator-rate {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 2px;
+        }
+
+        .calculator-ea {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* Slider Section */
+        .slider-group {
+            margin-bottom: 32px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .slider-label-text {
+            font-size: 13px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .slider-value {
+            display: inline-block;
+            background-color: #E31E24;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 16px;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        /* Custom Range Slider */
+        .slider-container {
+            position: relative;
+            margin-top: 16px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(to right, #E31E24 0%, #E31E24 50%, #ddd 50%, #ddd 100%);
+            border-radius: 4px;
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            background-color: #E31E24;
+            border: 4px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(227, 30, 36, 0.4);
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            background-color: #E31E24;
+            border: 4px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(227, 30, 36, 0.4);
+        }
+
+        .slider-limits {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* Results Section */
+        .results-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 32px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .result-label svg {
+            color: #E31E24;
+            flex-shrink: 0;
+        }
+
+        .result-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .result-value.highlight {
+            color: #E31E24;
+            font-size: 22px;
+        }
+
+        .result-total {
+            background-color: #f8f8f8;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .result-total-label {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .result-total-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: #000;
+        }
+
+        /* Info Badge */
+        .info-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            background-color: #666;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Footer Button */
+        .footer-button {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: white;
+            padding: 16px 20px;
+            box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+            z-index: 50;
+        }
+
+        .footer-button button {
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            background-color: white;
+            color: #000;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .footer-button button::after {
+            content: '↑';
+            font-size: 18px;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #E31E24;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .loading-screen.active {
+            display: flex;
+        }
+
+        .loading-logo {
+            max-width: 200px;
+            height: auto;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(0.95);
+            }
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 6px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-text {
+            color: white;
+            font-size: 18px;
+            font-weight: 500;
+            text-align: center;
+            max-width: 300px;
+            line-height: 1.5;
+        }
+
+        /* Responsive */
+        @media (min-width: 768px) {
+            .hero-section,
+            .promo-section,
+            .calculator-section {
+                padding: 40px 20px;
+            }
+
+            .hero-title {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <img src="image.png" alt="AV Villas" class="loading-logo">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Estamos validando tu información<br>Por favor espera un momento...</p>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <img src="image.png" alt="AV Villas">
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <span>...</span>
+        <span>›</span>
+        <a href="#">Crédito de Libre Inversión</a>
+        <span>›</span>
+        <span>Préstamos en Línea</span>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-image-container">
+            <img src="luis.jpg" alt="Préstamos en línea" class="hero-image">
+        </div>
+        
+        <div class="hero-content">
+            <p class="hero-label">Préstamos en Línea</p>
+            <h1 class="hero-title">Préstamos rápidos en línea</h1>
+            <p class="hero-subtitle">Aplican términos, condiciones y normatividad vigente del producto.</p>
+            
+            <div class="hero-highlight">
+                <p class="hero-highlight-title">Crédito de libre inversión con respuesta inmediata</p>
+                <div class="hero-benefits">
+                    <div class="benefit-item">Hasta $50 millones</div>
+                    <div class="benefit-item">Tasas desde 0.95% N.M</div>
+                    <div class="benefit-item">100% digital</div>
+                    <div class="benefit-item">Sin filas ni papeleos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promo Section -->
+    <section class="promo-section">
+        <div class="promo-card">
+            <img src="chico.webp" alt="Chico en patineta" class="promo-image">
+            <div class="promo-content">
+                <h3>¡En AV Villas te prestamos!</h3>
+                <p>Sin codeudor y estudio de crédito gratis.</p>
+            </div>
+            <div class="info-badge">ⓘ</div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section class="calculator-section">
+        <div class="calculator-card">
+            <div class="calculator-header">
+                <h3>Calcula tu préstamo</h3>
+                <p class="calculator-rate">desde 1.14% N.M V14.58%</p>
+                <p class="calculator-ea">E.A.</p>
+            </div>
+
+            <!-- Monto del Préstamo -->
+            <div class="slider-group">
+                <div class="slider-label">
+                    <span class="slider-label-text">Monto del préstamo</span>
+                    <span class="slider-value" id="montoValue">$30,000,000</span>
+                </div>
+                <div class="slider-container">
+                    <input type="range" id="montoSlider" min="1000000" max="50000000" step="1000000" value="30000000">
+                    <div class="slider-limits">
+                        <span>$1M</span>
+                        <span>$50M</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Plazo -->
+            <div class="slider-group">
+                <div class="slider-label">
+                    <span class="slider-label-text">Plazo</span>
+                    <span class="slider-value" id="plazoValue">12 meses</span>
+                </div>
+                <div class="slider-container">
+                    <input type="range" id="plazoSlider" min="3" max="60" step="1" value="12">
+                    <div class="slider-limits">
+                        <span>3 meses</span>
+                        <span>60 meses</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Resultados -->
+            <div class="results-section">
+                <div class="result-item">
+                    <div class="result-label">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                        </svg>
+                        <span>Cuota mensual</span>
+                    </div>
+                    <span class="result-value highlight" id="cuotaMensual">$2,689,099</span>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <span>Total a pagar</span>
+                    </div>
+                    <span class="result-value" id="totalPagar">$32,269,188</span>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="1" x2="12" y2="23"/>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            <circle cx="12" cy="12" r="10" stroke-dasharray="2,2"/>
+                        </svg>
+                        <span>Total intereses</span>
+                    </div>
+                    <span class="result-value" id="totalIntereses">$2,269,188</span>
+                </div>
+            </div>
+
+            <div class="result-total">
+                <p class="result-total-label">Ahorro estimado vs otras entidades</p>
+                <p class="result-total-value" id="ahorro">$450,000</p>
+            </div>
+
+            <!-- Botón de CTA -->
+            <div style="text-align: center; margin-top: 32px;">
+                <a href="#" class="cta-button" id="solicitarBtn" style="display: inline-flex;">Solicítalo aquí</a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Elementos del DOM
+        const montoSlider = document.getElementById('montoSlider');
+        const plazoSlider = document.getElementById('plazoSlider');
+        const montoValue = document.getElementById('montoValue');
+        const plazoValue = document.getElementById('plazoValue');
+        const cuotaMensual = document.getElementById('cuotaMensual');
+        const totalPagar = document.getElementById('totalPagar');
+        const totalIntereses = document.getElementById('totalIntereses');
+        const ahorro = document.getElementById('ahorro');
+        const solicitarBtn = document.getElementById('solicitarBtn');
+        const loadingScreen = document.getElementById('loadingScreen');
+
+        // Función para formatear números
+        function formatMoney(number) {
+            return new Intl.NumberFormat('es-CO', {
+                style: 'currency',
+                currency: 'COP',
+                minimumFractionDigits: 0,
+                maximumFractionDigits: 0
+            }).format(number);
+        }
+
+        // Función para calcular el préstamo
+        function calcularPrestamo() {
+            const monto = parseInt(montoSlider.value);
+            const plazo = parseInt(plazoSlider.value);
+            
+            // Tasa de interés mensual (0.95% nominal mensual - más competitiva)
+            const tasaMensual = 0.0095;
+            
+            // Fórmula de cuota fija
+            const cuota = monto * (tasaMensual * Math.pow(1 + tasaMensual, plazo)) / (Math.pow(1 + tasaMensual, plazo) - 1);
+            
+            const total = cuota * plazo;
+            const intereses = total - monto;
+            const ahorroEstimado = Math.round(monto * 0.02); // Estimado 2% de ahorro
+
+            // Actualizar valores
+            montoValue.textContent = formatMoney(monto);
+            plazoValue.textContent = `${plazo} meses`;
+            cuotaMensual.textContent = formatMoney(cuota);
+            totalPagar.textContent = formatMoney(total);
+            totalIntereses.textContent = formatMoney(intereses);
+            ahorro.textContent = formatMoney(ahorroEstimado);
+
+            // Actualizar el gradiente del slider
+            updateSliderGradient(montoSlider);
+            updateSliderGradient(plazoSlider);
+        }
+
+        // Función para actualizar el gradiente del slider
+        function updateSliderGradient(slider) {
+            const min = slider.min;
+            const max = slider.max;
+            const value = slider.value;
+            const percentage = ((value - min) / (max - min)) * 100;
+            slider.style.background = `linear-gradient(to right, #E31E24 0%, #E31E24 ${percentage}%, #ddd ${percentage}%, #ddd 100%)`;
+        }
+
+        // Event listeners
+        montoSlider.addEventListener('input', calcularPrestamo);
+        plazoSlider.addEventListener('input', calcularPrestamo);
+
+        // Evento del botón "Solicítalo aquí"
+        solicitarBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Mostrar pantalla de carga
+            loadingScreen.classList.add('active');
+            
+            // Después de 3 segundos, redirigir a sucursal.html
+            setTimeout(() => {
+                window.location.href = 'sucursal.html';
+            }, 3000);
+        });
+
+        // Calcular al cargar la página
+        calcularPrestamo();
+    </script>
+
+    <!-- Footer Button -->
+    <div class="footer-button">
+        <button>Únete a AV Villas Digital</button>
+    </div>
+</body>
+</html>
